@@ -4,15 +4,16 @@
   "description": "VELTRIX Team and Task Management MVP",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
     "test": "node --test",
     "lint": "node --check server.js && node --check public/app.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
     "express": "^4.21.2",
-    "express-session": "^1.19.0",
     "prom-client": "^15.1.3"
   }
 }

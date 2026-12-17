@@ -4,135 +4,578 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="VELTRIX is a team productivity workspace to organize projects, manage tasks and track progress."
+  >
+
+  <meta name="theme-color" content="#101827">
+
   <title>VELTRIX | Team Workspace</title>
+
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
 
-  <section id="auth-screen" class="auth-screen">
+  <!-- ============================= -->
+  <!-- AUTHENTICATION -->
+  <!-- ============================= -->
+
+  <section
+    id="auth-screen"
+    class="auth-screen"
+    aria-labelledby="auth-title"
+  >
+
     <div class="auth-card">
+
       <div class="brand auth-brand">
         <span class="brand-mark">V</span>
         <span>VELTRIX</span>
       </div>
 
       <p class="eyebrow">TEAM PRODUCTIVITY PLATFORM</p>
+
       <h1 id="auth-title">Welcome back</h1>
-      <p class="muted" id="auth-description">Login to access your workspace.</p>
+
+      <p class="muted" id="auth-description">
+        Login to access your workspace.
+      </p>
+
+      <!-- LOGIN FORM -->
 
       <form id="login-form">
-        <label>Email</label>
-        <input id="login-email" type="email" placeholder="Enter your email" required>
 
-        <label>Password</label>
-        <input id="login-password" type="password" placeholder="Enter your password" required>
+        <label for="login-email">Email</label>
 
-        <button type="submit">Login to Workspace</button>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          maxlength="254"
+          autocomplete="email"
+          required
+        >
+
+        <label for="login-password">Password</label>
+
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">
+          Login to Workspace
+        </button>
+
       </form>
+
+      <!-- SIGNUP FORM -->
 
       <form id="signup-form" hidden>
-        <label>Full name</label>
-        <input id="signup-name" placeholder="Your name" maxlength="60" required>
 
-        <label>Email</label>
-        <input id="signup-email" type="email" placeholder="Enter your email" required>
+        <label for="signup-name">Full name</label>
 
-        <label>Password</label>
-        <input id="signup-password" type="password" minlength="8" placeholder="At least 8 characters" required>
+        <input
+          id="signup-name"
+          name="name"
+          type="text"
+          placeholder="Your name"
+          minlength="2"
+          maxlength="80"
+          autocomplete="name"
+          required
+        >
 
-        <button type="submit">Create Account</button>
+        <label for="signup-email">Email</label>
+
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          maxlength="254"
+          autocomplete="email"
+          required
+        >
+
+        <label for="signup-password">Password</label>
+
+        <input
+          id="signup-password"
+          name="password"
+          type="password"
+          minlength="8"
+          maxlength="72"
+          placeholder="At least 8 characters"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit">
+          Create Account
+        </button>
+
       </form>
 
-      <p id="auth-message" role="alert"></p>
+      <p
+        id="auth-message"
+        role="alert"
+        aria-live="polite"
+      ></p>
 
       <p class="auth-switch">
-        <span id="switch-text">Don't have an account?</span>
-        <button type="button" id="switch-auth">Sign up</button>
+
+        <span id="switch-text">
+          Don't have an account?
+        </span>
+
+        <button
+          type="button"
+          id="switch-auth"
+        >
+          Sign up
+        </button>
+
       </p>
+
     </div>
+
   </section>
 
+  <!-- ============================= -->
+  <!-- MAIN WORKSPACE -->
+  <!-- ============================= -->
+
   <div id="workspace" hidden>
+
+    <!-- SIDEBAR -->
+
     <aside class="sidebar">
+
       <div class="brand">
         <span class="brand-mark">V</span>
         <span>VELTRIX</span>
       </div>
 
       <p class="side-label">WORKSPACE</p>
-      <a class="nav active" href="#">▦ &nbsp; Overview</a>
-      <a class="nav" href="#tasks">✓ &nbsp; My Tasks</a>
+
+      <nav aria-label="Main navigation">
+
+        <a
+          class="nav active"
+          data-nav="overview"
+          href="#overview"
+        >
+          ▦ &nbsp; Overview
+        </a>
+
+        <a
+          class="nav"
+          data-nav="projects"
+          href="#projects"
+        >
+          ▣ &nbsp; Projects
+        </a>
+
+        <a
+          class="nav"
+          data-nav="tasks"
+          href="#tasks"
+        >
+          ✓ &nbsp; My Tasks
+        </a>
+
+      </nav>
+
+      <!-- USER PROFILE -->
 
       <div class="side-bottom">
+
         <span class="avatar">VT</span>
+
         <span>
           <b id="user-name">User</b>
           <small id="user-email">Team Workspace</small>
         </span>
-        <button id="logout-button" type="button">Logout</button>
+
+        <button
+          id="logout-button"
+          type="button"
+        >
+          Logout
+        </button>
+
       </div>
+
     </aside>
 
-    <main class="main">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">TEAM WORKSPACE / OVERVIEW</p>
-          <h1>Good work starts here.</h1>
-          <p class="muted">Plan, assign and track your team's work in one place.</p>
-        </div>
-        <span class="pill">● Workspace active</span>
-      </header>
+    <!-- MAIN CONTENT -->
 
-      <section class="stats">
-        <article class="stat">
-          <span>Total tasks</span>
-          <strong id="total">0</strong>
-          <small>All workspace tasks</small>
-        </article>
-        <article class="stat">
-          <span>To do</span>
-          <strong id="todo">0</strong>
-          <small>Waiting to start</small>
-        </article>
-        <article class="stat">
-          <span>In progress</span>
-          <strong id="progress">0</strong>
-          <small>Currently being worked on</small>
-        </article>
-        <article class="stat">
-          <span>Completed</span>
-          <strong id="completed">0</strong>
-          <small>Successfully finished</small>
-        </article>
+    <main class="main">
+
+      <!-- ============================= -->
+      <!-- OVERVIEW -->
+      <!-- ============================= -->
+
+      <section id="overview">
+
+        <header class="topbar">
+
+          <div>
+
+            <p class="eyebrow">
+              TEAM WORKSPACE / OVERVIEW
+            </p>
+
+            <h1>Good work starts here.</h1>
+
+            <p class="muted">
+              Plan, assign and track your team's work in one place.
+            </p>
+
+          </div>
+
+          <span class="pill">
+            ● Workspace active
+          </span>
+
+        </header>
+
+        <!-- STATISTICS -->
+
+        <section
+          class="stats"
+          aria-label="Task statistics"
+        >
+
+          <article class="stat">
+
+            <span>Total tasks</span>
+
+            <strong id="total">0</strong>
+
+            <small>All workspace tasks</small>
+
+          </article>
+
+          <article class="stat">
+
+            <span>To do</span>
+
+            <strong id="todo">0</strong>
+
+            <small>Waiting to start</small>
+
+          </article>
+
+          <article class="stat">
+
+            <span>In progress</span>
+
+            <strong id="progress">0</strong>
+
+            <small>Currently being worked on</small>
+
+          </article>
+
+          <article class="stat">
+
+            <span>Completed</span>
+
+            <strong id="completed">0</strong>
+
+            <small>Successfully finished</small>
+
+          </article>
+
+        </section>
+
       </section>
 
-      <section class="panel" id="tasks">
+      <!-- ============================= -->
+      <!-- PROJECT MANAGEMENT -->
+      <!-- ============================= -->
+
+      <section
+        class="panel projects-panel"
+        id="projects"
+        aria-labelledby="projects-heading"
+      >
+
         <div class="panel-head">
+
           <div>
-            <p class="eyebrow">YOUR WORK</p>
-            <h2>Task board</h2>
+
+            <p class="eyebrow">
+              PROJECT MANAGEMENT
+            </p>
+
+            <h2 id="projects-heading">
+              My Projects
+            </h2>
+
+            <p class="muted">
+              Create and manage your workspace projects.
+            </p>
+
           </div>
-          <span class="muted" id="version">App version: 1.0.0</span>
+
+          <span
+            class="pill"
+            id="project-count"
+          >
+            0 projects
+          </span>
+
         </div>
 
-        <form id="task-form" class="task-form">
-          <input id="title" placeholder="What needs to be done?" maxlength="100" required>
-          <input id="assignee" placeholder="Assigned to (name)" maxlength="50">
-          <button type="submit">+ Add task</button>
+        <!-- PROJECT FORM -->
+
+        <form
+          id="project-form"
+          class="project-form"
+        >
+
+          <h3 id="project-form-title">
+            Create New Project
+          </h3>
+
+          <label for="project-name">
+            Project name
+          </label>
+
+          <input
+            id="project-name"
+            name="name"
+            type="text"
+            placeholder="Enter project name"
+            minlength="3"
+            maxlength="100"
+            required
+          >
+
+          <label for="project-description">
+            Description
+          </label>
+
+          <textarea
+            id="project-description"
+            name="description"
+            placeholder="Describe your project..."
+            rows="3"
+            maxlength="500"
+          ></textarea>
+
+          <div class="project-date-fields">
+
+            <div>
+
+              <label for="project-start">
+                Start date
+              </label>
+
+              <input
+                id="project-start"
+                name="startDate"
+                type="date"
+              >
+
+            </div>
+
+            <div>
+
+              <label for="project-end">
+                End date
+              </label>
+
+              <input
+                id="project-end"
+                name="endDate"
+                type="date"
+              >
+
+            </div>
+
+          </div>
+
+          <label for="project-status">
+            Project status
+          </label>
+
+          <select
+            id="project-status"
+            name="status"
+            required
+          >
+
+            <option value="Planning">Planning</option>
+            <option value="Active">Active</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Completed">Completed</option>
+
+          </select>
+
+          <div class="project-actions">
+
+            <button
+              id="project-submit"
+              type="submit"
+            >
+              + Create Project
+            </button>
+
+            <button
+              id="project-cancel"
+              type="button"
+              hidden
+            >
+              Cancel
+            </button>
+
+          </div>
+
+          <p
+            id="project-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
         </form>
 
-        <div id="task-list" class="task-list">
-          <p class="empty">Loading tasks...</p>
+        <!-- PROJECT LIST -->
+
+        <div
+          id="project-list"
+          class="project-list"
+          aria-live="polite"
+        >
+
+          <p class="empty">
+            Loading projects...
+          </p>
+
         </div>
+
       </section>
 
+      <!-- ============================= -->
+      <!-- TASK MANAGEMENT -->
+      <!-- ============================= -->
+
+      <section
+        class="panel"
+        id="tasks"
+        aria-labelledby="tasks-heading"
+      >
+
+        <div class="panel-head">
+
+          <div>
+
+            <p class="eyebrow">
+              YOUR WORK
+            </p>
+
+            <h2 id="tasks-heading">
+              Task Board
+            </h2>
+
+          </div>
+
+          <span
+            class="muted"
+            id="version"
+          >
+            App version: 1.0.0
+          </span>
+
+        </div>
+
+        <!-- TASK FORM -->
+
+        <form
+          id="task-form"
+          class="task-form"
+        >
+
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="What needs to be done?"
+            maxlength="200"
+            required
+            aria-label="Task title"
+          >
+
+          <input
+            id="assignee"
+            name="assignee"
+            type="text"
+            placeholder="Assigned to (name)"
+            maxlength="100"
+            aria-label="Task assignee"
+          >
+
+          <select
+            id="task-project"
+            name="projectId"
+            aria-label="Select project"
+          >
+
+            <option value="">
+              No Project
+            </option>
+
+          </select>
+
+          <button type="submit">
+            + Add task
+          </button>
+
+        </form>
+
+        <!-- TASK LIST -->
+
+        <div
+          id="task-list"
+          class="task-list"
+          aria-live="polite"
+        >
+
+          <p class="empty">
+            Loading tasks...
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+
       <footer>
+
         © 2026 VELTRIX · Team productivity workspace
-        <span>Built for DevOps MVP</span>
+
+        <span>
+          Built for DevOps MVP
+        </span>
+
       </footer>
+
     </main>
+
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
+
 </body>
 </html>
