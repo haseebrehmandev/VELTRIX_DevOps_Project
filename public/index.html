@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELTRIX | Team Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <span class="brand-mark">V</span>
+        <span>VELTRIX</span>
+      </div>
+
+      <p class="eyebrow">TEAM PRODUCTIVITY PLATFORM</p>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="muted" id="auth-description">Login to access your workspace.</p>
+
+      <form id="login-form">
+        <label>Email</label>
+        <input id="login-email" type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input id="login-password" type="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login to Workspace</button>
+      </form>
+
+      <form id="signup-form" hidden>
+        <label>Full name</label>
+        <input id="signup-name" placeholder="Your name" maxlength="60" required>
+
+        <label>Email</label>
+        <input id="signup-email" type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input id="signup-password" type="password" minlength="8" placeholder="At least 8 characters" required>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <p id="auth-message" role="alert"></p>
+
+      <p class="auth-switch">
+        <span id="switch-text">Don't have an account?</span>
+        <button type="button" id="switch-auth">Sign up</button>
+      </p>
+    </div>
+  </section>
+
+  <div id="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <span>VELTRIX</span>
+      </div>
+
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#">▦ &nbsp; Overview</a>
+      <a class="nav" href="#tasks">✓ &nbsp; My Tasks</a>
+
+      <div class="side-bottom">
+        <span class="avatar">VT</span>
+        <span>
+          <b id="user-name">User</b>
+          <small id="user-email">Team Workspace</small>
+        </span>
+        <button id="logout-button" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TEAM WORKSPACE / OVERVIEW</p>
+          <h1>Good work starts here.</h1>
+          <p class="muted">Plan, assign and track your team's work in one place.</p>
+        </div>
+        <span class="pill">● Workspace active</span>
+      </header>
+
+      <section class="stats">
+        <article class="stat">
+          <span>Total tasks</span>
+          <strong id="total">0</strong>
+          <small>All workspace tasks</small>
+        </article>
+        <article class="stat">
+          <span>To do</span>
+          <strong id="todo">0</strong>
+          <small>Waiting to start</small>
+        </article>
+        <article class="stat">
+          <span>In progress</span>
+          <strong id="progress">0</strong>
+          <small>Currently being worked on</small>
+        </article>
+        <article class="stat">
+          <span>Completed</span>
+          <strong id="completed">0</strong>
+          <small>Successfully finished</small>
+        </article>
+      </section>
+
+      <section class="panel" id="tasks">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">YOUR WORK</p>
+            <h2>Task board</h2>
+          </div>
+          <span class="muted" id="version">App version: 1.0.0</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input id="title" placeholder="What needs to be done?" maxlength="100" required>
+          <input id="assignee" placeholder="Assigned to (name)" maxlength="50">
+          <button type="submit">+ Add task</button>
+        </form>
+
+        <div id="task-list" class="task-list">
+          <p class="empty">Loading tasks...</p>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 VELTRIX · Team productivity workspace
+        <span>Built for DevOps MVP</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+services:
+  veltrix:
+    build: .
+    container_name: veltrix
+    ports:
+      - "3000:3000"
+    environment:
+      APP_VERSION: "1.0.0"
+    volumes:
+      - veltrix-data:/app/data
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - veltrix
+  loki:
+    image: grafana/loki:3.0.0
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: veltrix-change-me
+    depends_on:
+      - prometheus
+      - loki
+volumes:
+  veltrix-data:
