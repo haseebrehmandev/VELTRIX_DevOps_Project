@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const app = require("../server");
+const app = require("../src/server");
 const http = require("node:http");
 
 test("health endpoint reports VELTRIX", async () => {

@@ -1,6 +1,8 @@
 services:
   veltrix:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     container_name: veltrix
     ports:
       - "3000:3000"
