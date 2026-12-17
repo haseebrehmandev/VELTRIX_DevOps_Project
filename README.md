@@ -11,7 +11,7 @@ VELTRIX is a lightweight team workspace for creating tasks, assigning owners and
 - Prometheus metrics: `/metrics`
 
 ## Run locally
-Requires Node.js 20+.
+Requires Node.js 22+. Copy `.env.example` to `.env` and fill in your Supabase values first.
 ```bash
 npm install
 npm start
