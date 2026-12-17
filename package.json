@@ -2,12 +2,12 @@
   "name": "veltrix",
   "version": "1.0.0",
   "description": "VELTRIX Team and Task Management MVP",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js",
-    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "test": "node --test",
-    "lint": "node --check server.js && node --check public/app.js"
+    "lint": "node --check src/server.js && node --check src/public/app.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
