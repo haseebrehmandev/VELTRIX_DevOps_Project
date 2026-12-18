@@ -60,7 +60,7 @@ jobs:
           HOST: ${{ secrets.EC2_HOST }}
         run: |
           install -m 600 /dev/null key.pem
-          printf '%s\n' "$SSH_KEY" > key.pem
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > key.pem
           mkdir -p ~/.ssh
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
       - name: Copy manifests and deploy
