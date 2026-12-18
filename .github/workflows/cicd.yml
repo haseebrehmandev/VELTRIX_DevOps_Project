@@ -46,14 +46,32 @@ jobs:
           image-ref: ${{ env.IMAGE }}:${{ github.sha }}
           format: table
           exit-code: '0'
-  # Configure KUBECONFIG secret and uncomment the deployment job after a Kubernetes cluster is ready.
-  # deploy:
-  #   needs: build-scan-push
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: azure/k8s-set-context@v4
-  #       with:
-  #         method: kubeconfig
-  #         kubeconfig: ${{ secrets.KUBECONFIG }}
-  #     - run: kubectl set image deployment/veltrix veltrix=${{ env.IMAGE }}:${{ github.sha }}
-  #     - run: kubectl rollout status deployment/veltrix
+  deploy:
+    needs: build-scan-push
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set lowercase image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          install -m 600 /dev/null key.pem
+          printf '%s\n' "$SSH_KEY" > key.pem
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Copy manifests and deploy
+        env:
+          HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          scp -i key.pem -r k8s "ubuntu@$HOST:/tmp/"
+          ssh -i key.pem "ubuntu@$HOST" "
+            set -e
+            sudo kubectl apply -f /tmp/k8s/namespace.yaml
+            sudo kubectl apply -f /tmp/k8s/configmap.yaml -f /tmp/k8s/service.yaml -f /tmp/k8s/deployment.yaml
+            sudo kubectl -n veltrix set image deployment/veltrix-api veltrix=${IMAGE}:${GITHUB_SHA}
+            sudo kubectl -n veltrix rollout status deployment/veltrix-api --timeout=180s
+          "
