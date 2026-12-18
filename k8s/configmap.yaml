@@ -4,5 +4,5 @@ metadata:
   name: veltrix-config
   namespace: veltrix
 data:
-  APP_VERSION: "v1.0.0"
+  APP_VERSION: "v1.0.1 - Live Change Verified"
   NODE_ENV: "production"
