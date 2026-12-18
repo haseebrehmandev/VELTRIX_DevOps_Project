@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: veltrix-config
+  namespace: veltrix
+data:
+  APP_VERSION: "v1.0.0"
+  NODE_ENV: "production"
